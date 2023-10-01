@@ -1,11 +1,11 @@
-# LẬP TRÌNH GAME BẮN CUNG
+
 
 <center><img src="https://github.com/epcbtech/archery-game/blob/main/resources/images/game_cover.jpg" width="100%"/></center>
 
 <hr>
 
-## I. Giới thiệu
-### 1.1 Phần cứng
+# I. Giới thiệu
+## 1.1 Phần cứng
 
 <p align="center"><img src="https://github.com/epcbtech/archery-game/blob/main/resources/images/AK_Embedded_Base_Kit_STM32L151.png" width="480"/></p>
 <p align="center"><strong><em>Hình 1:</em></strong> AK Embedded Base Kit - STM32L151</p>
@@ -16,7 +16,7 @@ KIT tích hợp LCD **OLED 1.3", 3 nút nhấn, và 1 loa Buzzer phát nhạc**,
 
 KIT cũng tích hợp **RS485**, **NRF24L01+**, và **Flash** lên đến 32MB, thích hợp cho prototype các ứng dụng thực tế trong hệ thống nhúng hay sử dụng như: truyền thông có dây, không dây wireless, các ứng dụng lưu trữ data logger,...
 
-### 1.2 Mô tả trò chơi và đối tượng
+## 1.2 Mô tả trò chơi và đối tượng
 Phần mô tả sau đây về **“Archery game”** là giải thích cách chơi và cơ chế xử lý của trò chơi. Nhằm phục vụ cho việc thiết kế và phát triển trò chơi về sau.
 
 <p align="center"><img src="https://github.com/epcbtech/archery-game/blob/main/resources/images/menu_game.png" width="480"/></p>
@@ -31,7 +31,7 @@ Trò chơi bắt đầu với màn hình **Menu game** với nhiều chọn lự
 <p align="center"><img src="https://github.com/epcbtech/archery-game/blob/main/resources/images/objects_in_the_game.png" width="600"/></p>
 <p align="center"><strong><em>Hình 3:</em></strong> Màn hình game play và các đối tượng</p>
 
-#### Các đối tượng (Object) trong game:
+### Các đối tượng (Object) trong game:
 |Đối tượng|Tên đối tượng|Mô tả|
 |---|---|---|
 |**Cung tên**|Archery|Di chuyển lên/xuống để chọn vị trí bắn ra mũi tên|
@@ -42,12 +42,12 @@ Trò chơi bắt đầu với màn hình **Menu game** với nhiều chọn lự
 
 **(*)** Trong phần còn lại của tài liệu sẽ dùng tên của các đối tượng để đề cập đến đối tượng.
 
-#### Cách chơi game: 
+### Cách chơi game: 
 - Trong trò chơi này bạn sẽ điều khiển Archery, di chuyển **lên/xuống** bằng hai nút **[Up]/[Down]**, để chọn vị trí **bắn ra** Arrow.
 - Khi nhấn nút **[Mode]** Arrow sẽ được bắn ra, nhằm phá hủy các Meteoroid đang bay đến.
 - Mục tiêu trò chơi là kiếm được càng nhiều điểm càng tốt, trò chơi sẽ kết thúc khi có Meteoroid chạm vào Border.
 
-#### Cơ chế hoạt động:
+### Cơ chế hoạt động:
 - **Cách tính điểm:** Điểm được tính bằng số lượng Meteoroid bị phá hủy. Mỗi Meteoroid bị phá hủy tương ứng với 10 điểm. Số điểm tích lũy được sẽ hiển thị ở góc dưới bên phải màn hình.
 - **Độ khó:** Mỗi khi tích lũy được 200 điểm, tốc độ bay của Meteoroid sẽ tăng lên một cấp độ. Độ khó ban đầu có thể cài đặt trong phần **setting**.
 - **Giới hạn của Arrow:** Khi bắn thì số lượng Arrow hiện có sẽ giảm đi tương ứng số lượng Arrow đang bay, nếu Arrow hiện có giảm về "0" thì không thể bắn được và sẽ có âm thanh báo. Số lượng Arrow hiện có sẽ được hồi lại khi phá hủy được Meteoroid hoặc Arrow bay hết màn hình game. Số lượng Arrow được hiển thị ở góc dưới bên trái màn hình và có thể thay đổi trong phần **setting**.
@@ -71,13 +71,13 @@ Trò chơi bắt đầu với màn hình **Menu game** với nhiều chọn lự
 
 Chi tiết các khái niệm các bạn tham khảo tại bài viết: [AK Embedded Base Kit - STM32L151 - Event Driven: Task & Signal](https://epcb.vn/blogs/ak-embedded-software/ak-embedded-base-kit-stm32l151-event-driven-task-signal)
 
-### 2.1 Sơ đồ trình tự
+## 2.1 Sơ đồ trình tự
 **Sơ đồ trình tự** được sử dụng để mô tả trình tự của các Message và luồng tương tác giữa các đối tượng trong một hệ thống.
 
 <p align="center"><img src="https://github.com/epcbtech/archery-game/blob/main/resources/images/sequence_object\All_game_UML.png" width="720"/></p>
 <p align="center"><strong><em>Hình 5:</em></strong> The sequence diagram</p>
 
-### Ghi chú:
+## Ghi chú:
 **SCREEN_ENTRY:** Cài đặt các thiết lập ban đầu cho đối tượng trong game.
 - **Level setup:** Thiết lập thông số cấp độ cho game.
 - **AR_GAME_ARCHERY_SETUP:** Thiết lập thông số ban đầu cho đối tượng Archery
@@ -122,12 +122,12 @@ Chi tiết các khái niệm các bạn tham khảo tại bài viết: [AK Embed
 - **STATE (GAME_OFF):** Cập nhật trạng thái game -> GAME_OFF
 - **Change the screen - SCREEN_TRAN(scr_game_over_handle, &scr_game_over):** Chuyển màn hình sang màn hình Game Over.
 
-### 2.2 Chi tiết
+## 2.2 Chi tiết
 
 Sau khi xác định được các đối tượng trong game mà chúng ta cần, tiếp theo chúng ta phải liệt kê ra các thuộc tính, các task, các signal và bitmap mà trong game sẽ sử dụng tới.
 Việc liệt kê càng chi tiết thì việc làm game diễn ra càng nhanh và tạo tình rõ ràng minh bạch cho phần tài nguyên giúp phần code game diễn ra suông sẽ hơn.
 
-#### 2.2.1 Thuộc tính đối tượng
+### 2.2.1 Thuộc tính đối tượng
 Việc liệt kê các thuộc tính của đối tượng trong game có các tác dụng quan trọng sau:
 - Giúp xác định rõ thông tin về đối tượng trong game.
 - Giúp xác định cấu trúc dữ liệu phù hợp để lưu trữ thông tin của đối tượng.
@@ -172,7 +172,7 @@ Ví dụ:
   - settingsetup.arrow_speed : Cấu hình tốc độ mũi tên.
   - settingsetup.meteoroid_speed : Cấu hình tốc độ của thiên thạch.
 
-#### 2.2.2 Task
+### 2.2.2 Task
 Trong lập trình event-driven, task là một đơn vị độc lập đảm nhiệm một nhóm công việc cụ thể. Khi hệ thống scheduler tìm thấy message liên quan đến task trong hàng đợi, hệ thống sẽ gọi hàm thực thi của task để xử lý message được gửi đến. Một số tác dụng quan trọng của task:
 - **Xử lý sự kiện:** Task được sử dụng để xử lý các message được bắn đến khi có sự kiện xảy ra. Mỗi task có thể được liên kết với một sự kiện cụ thể và thực thi một loạt các hành động khi sự kiện đó xảy ra.
 - **Đồng bộ hóa:** Task cung cấp cơ chế đồng bộ hóa cho việc xử lý các sự kiện. Khi một sự kiện xảy ra, task tương ứng được kích hoạt và thực thi. Các task khác sẽ đợi cho đến khi task hiện tại hoàn thành trước khi được kích hoạt. Điều này giúp đảm bảo rằng các hành động xử lý sự kiện được thực hiện theo một thứ tự nhất định và tránh xung đột.
@@ -183,7 +183,7 @@ Trong lập trình event-driven, task là một đơn vị độc lập đảm n
 <p align="center"><img src="https://github.com/epcbtech/archery-game/blob/main/resources/images/table_task.png" width="720"/></p>
 <p align="center"><strong><em>Hình 6:</em></strong> Bảng Task của các đối tượng</p>
 
-#### 2.2.3 Signal
+### 2.2.3 Signal
 **Signal** là một cơ chế truyền thông tin giữa các thành phần trong hệ thống event-driven. Khi một sự kiện xảy ra, nó có thể gửi một signal để thông báo cho các thành phần khác về việc xảy ra của sự kiện đó. 
 
 <p align="center"><img src="https://github.com/epcbtech/archery-game/blob/main/resources/images/table_signal.png" width="720"/></p>
@@ -191,8 +191,8 @@ Trong lập trình event-driven, task là một đơn vị độc lập đảm n
 
 **(*)** Tác dụng của các Signal trong game: xem tại Ghi chú - Hình 5
 
-## III. Hướng dẫn chi tiết code trong đối tượng
-### 3.1 Archery
+# III. Hướng dẫn chi tiết code trong đối tượng
+## 3.1 Archery
 **Sequence diagram:**
 
 <p align="center"><img src="https://github.com/epcbtech/archery-game/blob/main/resources/images/sequence_object\archery_sequence.png" width="640"/></p>
@@ -297,7 +297,7 @@ Hàm ar_game_archery_handle() là một hàm xử lý các thông điệp (messa
     }
 
 
-### 3.2 Arrow
+## 3.2 Arrow
 
 **Sequence diagram:**
 
@@ -327,7 +327,7 @@ Hàm ar_game_archery_handle() là một hàm xử lý các thông điệp (messa
 
 **Code:** Tương tự Archery (link tham khảo [Archery_game](https://github.com/epcbtech/archery-game.git))
 
-### 3.4 Border
+## 3.4 Border
 
 **Sequence diagram:**
 
@@ -343,7 +343,7 @@ Hàm ar_game_archery_handle() là một hàm xử lý các thông điệp (messa
 
 **Code:** Tương tự Archery (link tham khảo [Archery_game](https://github.com/epcbtech/archery-game.git))
 
-###  3.5 Meteoroid
+##  3.5 Meteoroid
 
 **Sequence diagram:**
 
@@ -359,8 +359,8 @@ Hàm ar_game_archery_handle() là một hàm xử lý các thông điệp (messa
 
 **Code:** Tương tự Archery (link tham khảo [Archery_game](https://github.com/epcbtech/archery-game.git))
 
-## IV. Hiển thị và âm thanh trong trò chơi bắn cung
-### 4.1 Đồ họa
+# IV. Hiển thị và âm thanh trong trò chơi bắn cung
+## 4.1 Đồ họa
 
 Trong trò chơi, màn hình hiện thị là 1 màn hình **LCD OLed 1.3"** có kích thước là **128px*64px**. Nên các đối tượng được hiển thị trong game phải có kích thước hiển thị phù hợp với màn hình nên cần được thiết kế riêng. 
 
@@ -543,7 +543,7 @@ void view_scr_archery_game() {
 
 </details>
 
-### 4.3 Âm thanh
+## 4.3 Âm thanh
 Âm thành được thiết kế qua website [Arduino Music](https://www.instructables.com/Arduino-Music-From-Sheet-Music/)
 
 Trong khi chơi, để trò chơi thêm phần xinh động và chân thật thì việc có âm thanh là điều cần thiết. 
