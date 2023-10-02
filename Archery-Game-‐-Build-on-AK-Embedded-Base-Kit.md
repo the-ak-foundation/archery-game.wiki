@@ -369,7 +369,7 @@ Trong trò chơi, màn hình hiện thị là 1 màn hình **LCD OLed 1.3"** có
 
 Đồ họa được thiết kế từng phần theo từng đối tượng bằng phần mềm [Photopea](https://www.photopea.com/)
 
-<strong>Thiết kế đồ họa cho các đối tượng</strong>
+### 4.1.1 Thiết kế đồ họa cho các đối tượng
 
 <p align="center"><img src="https://github.com/epcbtech/archery-game/blob/main/resources/images/table_bitmap.webp" alt="archery game bitmap" width="720"/></p>
 <p align="center"><strong><em>Hình 13:</em></strong> Bitmap của các đối tượng</p>
@@ -380,7 +380,7 @@ Trong trò chơi, màn hình hiện thị là 1 màn hình **LCD OLed 1.3"** có
 
 **Ghi chú:** Trong thiết kế trên có nhiều ảnh khác nhau cho cùng 1 đối tượng để tạo animation cho đối tượng đó nhằm tăng tính chân thật lúc chơi game.
 
-**Code:**
+### 4.1.2 Code
 
 **Archer display:**
 ```sh
